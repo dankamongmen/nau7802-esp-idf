@@ -18,6 +18,18 @@ typedef enum {
   NAU7802_PU_CTRL_AVDDS = 128,
 } PU_CTRL_Bits;
 
+// Bits within the I2C register
+typedef enum {
+  NAU7802_I2C_BGPCP = 1, // bandgap chopper disable
+  NAU7802_I2C_TS = 2,    // switch pga input to temp sensor
+  NAU7802_I2C_BOPGA = 4, // burnout current source to PGA+
+  NAU7802_I2C_SI = 8,    // short inputs together
+  NAU7802_I2C_WPD = 16,  // weak pull up sclk/sda
+  NAU7802_I2C_SPE = 32,  // strong pull up sclk/sda
+  NAU7802_I2C_FRD = 64,  // fast read adc DATA
+  NAU7802_I2C_CRSD = 128,// pull sda low on conversion complete
+} I2C_Bits;
+
 // Bits within the PGA register
 typedef enum {
   NAU7802_PGA_CHPDIS = 1,   // chopper disable
@@ -254,9 +266,9 @@ int nau7802_set_bandgap_chop(i2c_master_dev_handle_t i2c, bool enabled){
     return -1;
   }
   if(enabled){ // disabled is 1
-    buf[1] &= NAU7802_PGA_CHPDIS; // clear 0x01 BGPCP
+    buf[1] &= ~NAU7802_I2C_BGPCP; // clear 0x01 BGPCP
   }else{
-    buf[1] |= NAU7802_PGA_CHPDIS; // set 0x01 BGPCP
+    buf[1] |= NAU7802_I2C_BGPCP; // set 0x01 BGPCP
   }
   if(nau7802_xmit(i2c, buf, sizeof(buf))){
     return -1;
