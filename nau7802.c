@@ -3,6 +3,7 @@
 #include <freertos/FreeRTOS.h>
 
 #define TIMEOUT_MS 1000 // FIXME why 1s?
+#define CALIBRATION_TIMEOUT_MS 2000
 
 static const char* TAG = "nau";
 
@@ -178,8 +179,15 @@ nau7802_internal_calibrate(i2c_master_dev_handle_t i2c){
   if(nau7802_xmit(i2c, buf, sizeof(buf))){
     return -1;
   }
+  // one calibration takes about 0.4s at 10SPS; a chip that hasn't finished
+  // within CALIBRATION_TIMEOUT_MS is broken, and we fail.
+  const TickType_t start = xTaskGetTickCount();
   do{
     if(nau7802_ctrl2(i2c, &r)){
+      return -1;
+    }
+    if((r & 0x4) && xTaskGetTickCount() - start > pdMS_TO_TICKS(CALIBRATION_TIMEOUT_MS)){
+      ESP_LOGE(TAG, "internal offset calibration timed out after %dms", CALIBRATION_TIMEOUT_MS);
       return -1;
     }
   }while(r & 0x4);
