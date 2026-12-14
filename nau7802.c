@@ -542,8 +542,8 @@ nau7802_read_internal(i2c_master_dev_handle_t i2c, int32_t* val, bool lognodata)
   }
   // FIXME chop to noise_free_bits according to AVDD and PGA. we never have
   // more than 20 noise free bits nor less than 16, so modifications are
-  // restricted to r0.
-  const int32_t mask = 0xf0;
+  // restricted to r0. for now, we return the raw value.
+  const int32_t mask = 0xff;
   *val = (r2 << 16u) + (r1 << 8u) + (r0 & mask);
   // if the most significant bit of the 24-bit output is set, then propagate
   // it to the 32-bit return value.
