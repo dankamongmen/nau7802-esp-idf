@@ -20,12 +20,12 @@ typedef enum {
 
 // Bits within the CTRL1 register
 typedef enum {
-  NAU7802_CTRL1_GAINS2 = 1,   // gain select x1--x128
+  NAU7802_CTRL1_GAINS0 = 1,   // gain select x1--x128
   NAU7802_CTRL1_GAINS1 = 2,
-  NAU7802_CTRL1_GAINS0 = 4,
-  NAU7802_CTRL1_VLDO2 = 8,    // LDO voltage 4.5--2.4
+  NAU7802_CTRL1_GAINS2 = 4,
+  NAU7802_CTRL1_VLDO0 = 8,    // LDO voltage 4.5--2.4
   NAU7802_CTRL1_VLDO1 = 16,
-  NAU7802_CTRL1_VLDO0 = 32,
+  NAU7802_CTRL1_VLDO2 = 32,
   NAU7802_CTRL1_DRDYSEL = 64, // drdy output select
   NAU7802_CTRL1_CRP = 128,    // conversion ready pin polarity
 } CTRL1_Bits;
