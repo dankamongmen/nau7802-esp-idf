@@ -372,7 +372,7 @@ int nau7802_set_sample_rate(i2c_master_dev_handle_t i2c, unsigned rate){
   if(nau7802_ctrl2(i2c, &buf[1])){
     return -1;
   }
-  buf[1] &= 0x10001111;
+  buf[1] &= 0x8f;
   if(rate == 10){
     buf[1] |= 0b000 << 4;
   }else if(rate == 20){
