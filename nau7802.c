@@ -18,6 +18,18 @@ typedef enum {
   NAU7802_PU_CTRL_AVDDS = 128,
 } PU_CTRL_Bits;
 
+// Bits within the CTRL1 register
+typedef enum {
+  NAU7802_CTRL1_GAINS2 = 1,   // gain select x1--x128
+  NAU7802_CTRL1_GAINS1 = 2,
+  NAU7802_CTRL1_GAINS0 = 4,
+  NAU7802_CTRL1_VLDO2 = 8,    // LDO voltage 4.5--2.4
+  NAU7802_CTRL1_VLDO1 = 16,
+  NAU7802_CTRL1_VLDO0 = 32,
+  NAU7802_CTRL1_DRDYSEL = 64, // drdy output select
+  NAU7802_CTRL1_CRP = 128,    // conversion ready pin polarity
+} CTRL1_Bits;
+
 // Bits within the I2C register
 typedef enum {
   NAU7802_I2C_BGPCP = 1, // bandgap chopper disable
@@ -605,6 +617,41 @@ int nau7802_set_deepsleep(i2c_master_dev_handle_t i2c, bool powerdown){
       }
     }else{
       ESP_LOGE(TAG, "analog is already powered up");
+    }
+  }
+  return 0;
+}
+
+// we can only do the clock output if we're using the oscillator as our system
+// clock (as opposed to an external crystal)
+int nau7802_export_clock(i2c_master_dev_handle_t i2c, bool clock){
+  uint8_t buf[] = {
+    NAU7802_CTRL1,
+    0xff
+  };
+  if(nau7802_pu_ctrl(i2c, &buf[1])){
+    return -1;
+  }
+  if(buf[1] & NAU7802_PU_CTRL_OSCS){
+    ESP_LOGE(TAG, "can't export clock with external crystal");
+    return -1;
+  }
+  if(nau7802_ctrl1(i2c, &buf[1])){
+    return -1;
+  }
+  if(clock){
+    if(!(buf[1] & NAU7802_CTRL1_DRDYSEL)){
+      buf[1] |= NAU7802_CTRL1_DRDYSEL;
+      if(nau7802_xmit(i2c, buf, sizeof(buf))){
+        return -1;
+      }
+    }
+  }else{
+    if(buf[1] & NAU7802_CTRL1_DRDYSEL){
+      buf[1] &= ~NAU7802_CTRL1_DRDYSEL;
+      if(nau7802_xmit(i2c, buf, sizeof(buf))){
+        return -1;
+      }
     }
   }
   return 0;
