@@ -118,8 +118,9 @@ int nau7802_set_deepsleep(i2c_master_dev_handle_t i2c, bool powerdown);
 
 // the DRDY pin can either indicate that there is a conversion ready to be
 // read (the default), or it can export the clock. pass true to export the
-// clock being used (depends on OSCS), false to reestablish the default
-// behavior of indicating data readiness.
+// clock being used, or false to reestablish the default behavior of
+// indicating data readiness. the clock can only be exported when using
+// the internal oscillator (as opposed to an external clock source).
 int nau7802_export_clock(i2c_master_dev_handle_t i2c, bool clock);
 
 #endif
