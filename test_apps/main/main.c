@@ -34,7 +34,7 @@ void app_main(void){
   r |= nau7802_set_bandgap_chop(nau, true);
   r |= nau7802_set_therm(nau, false);
   r |= nau7802_set_deepsleep(nau, false);
-  // nau7802_export_clock() is declared but not yet defined (#9).
+  r |= nau7802_export_clock(nau, false);
   int32_t raw;
   float scaled;
   r |= nau7802_read(nau, &raw);
