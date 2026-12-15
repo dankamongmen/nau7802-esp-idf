@@ -1,3 +1,9 @@
+* 0.6.3 (2026-12-15)
+  * `nau7802_internal_calibrate()` fails after 2s if the calibration doesn't
+    finish, rather than waiting forever.
+  * Don't include `project.cmake` from the component's `CMakeLists.txt`,
+    which broke apps using 0.6.2 (#14).
+
 * 0.6.2 (2026-12-14)
   * Implement `nau7802_export_clock()`.
   * Return full raw read of ADC in `nau7802_read_internal()`.
