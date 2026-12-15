@@ -1,3 +1,8 @@
+* 0.6.2 (2026-12-14)
+  * Implement `nau7802_export_clock()`.
+  * Return full raw read of ADC in `nau7802_read_internal()`.
+  * Correctly program registers in `nau7802_set_bandgap_chop()`.
+
 * 0.6.1 (2025-10-19)
   * No user-visible changes
 
